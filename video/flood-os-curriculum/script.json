@@ -1,0 +1,138 @@
+{
+  "title": "Flood OS — The Curriculum",
+  "voice_note": "One narrator. Calm, confident, mid-pace. No hype. Pause briefly at each period.",
+  "scenes": [
+    {
+      "id": "s01_hero",
+      "kicker": "Flood International",
+      "headline": "Flood OS",
+      "sub": "The curriculum for building AI, workflows and skills that run a real business.",
+      "vo": "This is Flood OS: the operating system I use to run Flood International with AI. It's also the curriculum I use to teach you how to build your own."
+    },
+    {
+      "id": "s02_scattered",
+      "kicker": "The problem",
+      "headline": "Most people learn AI backwards.",
+      "bullets": [
+        "Collect prompts",
+        "Chase new tools",
+        "Start every chat from zero"
+      ],
+      "punch": "Flood OS treats AI as infrastructure.",
+      "vo": "Most people learn AI backwards. They collect prompts, chase new tools, and start every chat from zero, so nothing compounds. Flood OS treats AI as infrastructure, not a chatbot."
+    },
+    {
+      "id": "s03_stack",
+      "kicker": "The curriculum",
+      "headline": "Five modules. Built from the ground up.",
+      "layers": [
+        "The Operating File",
+        "The Decision Filter",
+        "Workflows",
+        "Skills",
+        "The Learning Loop"
+      ],
+      "vo": "The curriculum is five modules, built from the ground up. Each layer depends on the one below it, so you never jump to tools before the foundation is in place."
+    },
+    {
+      "id": "s04_file",
+      "kicker": "Module 01",
+      "headline": "The Operating File",
+      "bullets": [
+        "Who you are and what you're building",
+        "How you communicate",
+        "The rules AI must follow"
+      ],
+      "punch": "One file. Loaded every session.",
+      "vo": "Module one: the operating file. You write down who you are, what you're building, how you communicate, and the rules AI has to follow. One file, loaded at the start of every session, so nothing starts from zero."
+    },
+    {
+      "id": "s05_filter",
+      "kicker": "Module 02",
+      "headline": "The Decision Filter",
+      "rings": [
+        "Revenue",
+        "Ownership",
+        "Visibility",
+        "Relationships"
+      ],
+      "punch": "If it doesn't pass, it doesn't get built.",
+      "vo": "Module two: the decision filter. Every task runs through your priorities before any work begins. If it doesn't build revenue, ownership, visibility, or relationships, it gets cut. That's how AI stops keeping you busy and starts moving the business."
+    },
+    {
+      "id": "s06_workflow",
+      "kicker": "Module 03",
+      "headline": "Workflows",
+      "nodes": [
+        "Orient",
+        "Plan",
+        "Build",
+        "Save",
+        "Log"
+      ],
+      "example": "Form submitted → CRM row → team alert → follow-up email",
+      "vo": "Module three: workflows. You learn one fixed order: orient, plan, build, save, log. Then you automate the repeatable parts. A form comes in, a CRM record is created, your team gets an alert, and the follow-up email goes out on its own."
+    },
+    {
+      "id": "s07_skill",
+      "kicker": "Module 04",
+      "headline": "Skills",
+      "beads": [
+        "Capture intent",
+        "Draft",
+        "Test cases",
+        "Run evals",
+        "Iterate",
+        "Package"
+      ],
+      "punch": "Built once. Run the same way every time.",
+      "vo": "Module four: skills. A skill is a workflow AI runs the same way every time. You capture the intent, draft it, write test cases, run evaluations, iterate, and package it. Built once. Reused every day."
+    },
+    {
+      "id": "s08_registry",
+      "kicker": "Module 05",
+      "headline": "The Learning Loop",
+      "bullets": [
+        "Log what worked",
+        "Update the process",
+        "Register the asset"
+      ],
+      "punch": "The system gets sharper every time it runs.",
+      "vo": "Module five: the learning loop. After every build, you log what worked, update the process, and register the asset. The system gets sharper every time it runs, and nothing gets rebuilt by accident."
+    },
+    {
+      "id": "s09_steps",
+      "kicker": "How every lesson runs",
+      "headline": "Watch. Build. Test. Log.",
+      "steps": [
+        "Watch",
+        "Build",
+        "Test",
+        "Log"
+      ],
+      "punch": "One lesson. One working asset.",
+      "vo": "Every lesson runs the same four steps. Watch me build it live. Build your own version. Test it on a real task from your business. Log the result. One lesson, one working asset."
+    },
+    {
+      "id": "s10_outcomes",
+      "kicker": "What you leave with",
+      "headline": "Working systems you own.",
+      "items": [
+        "Your operating file",
+        "An automated workflow",
+        "A tested skill",
+        "A results log"
+      ],
+      "vo": "By the end, you'll have your own operating file, an automated workflow, a tested skill, and a log that shows it works. Not notes. Working systems you own."
+    },
+    {
+      "id": "s11_close",
+      "image": "s01_hero",
+      "kicker": "Flood OS",
+      "headline": "Build it once. Run it every day.",
+      "url": "floodinternational.com",
+      "vo": "Flood OS. Build it once. Run it every day.",
+      "punch": "Build. Own. Last."
+    }
+  ]
+}

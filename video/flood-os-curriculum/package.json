@@ -1,0 +1,14 @@
+{
+  "name": "flood-os-curriculum-video",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "python3 build.py",
+    "preview": "hyperframes preview",
+    "check": "hyperframes lint .",
+    "render": "python3 build.py && hyperframes render -o flood-os-curriculum.mp4"
+  },
+  "devDependencies": {
+    "hyperframes": "0.10.21"
+  }
+}
