@@ -216,7 +216,19 @@ def d3_contrast():
         brown = _rgb(var["brown"])
         field_bg = blend(_rgb(var["cream"]), 0.06, brown)
         pairs.append(("input border vs field", blend(_rgb(var["cream"]), float(m.group(1)), brown), field_bg, 3.0))
+    # Accent (italic heading words, step numbers): dark gold on light grounds, amber on dark (found by Lighthouse 12-17).
+    acc = re.search(r"--accent:\s*(#[0-9A-Fa-f]{6})", css)
+    accent_light = _rgb(acc.group(1)) if acc else _rgb(var["amber"])
+    if not re.search(r"h2 em\{[^}]*var\(--accent\)", css) or not re.search(r"\.three \.n\{[^}]*var\(--accent\)", css):
+        accent_light = _rgb(var["amber"])
+    pairs += [("accent on cream", accent_light, _rgb(var["cream"]), 4.5), ("accent on paper", accent_light, _rgb(var["paper"]), 4.5),
+              ("amber on black", _rgb(var["amber"]), _rgb(var["black"]), 4.5), ("amber on brown", _rgb(var["amber"]), _rgb(var["brown"]), 4.5)]
     fails = [f"{n} {ratio(a, b):.2f}:1 < {t}" for n, a, b, t in pairs if ratio(a, b) < t]
+    if re.search(r"\.msg small\{[^}]*opacity", css):
+        fails.append(".msg small fades text below 4.5:1 (opacity)")
+    for f in LEAD:
+        if re.search(r'class="msg[^"]*" style="[^"]*opacity', rd(f)):
+            fails.append(f"{f}: faded example bubble (inline opacity)")
     row("D3", "WCAG contrast on lead pages", "FAIL" if fails else "PASS",
         "; ".join(fails) if fails else ", ".join(f"{n} {ratio(a, b):.2f}" for n, a, b, t in pairs))
 

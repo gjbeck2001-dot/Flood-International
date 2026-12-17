@@ -2,14 +2,14 @@
    Tokens match base.css (Brand Bible). Only script: assets/inquiry.js (the inquiry form). */
 :root{
   --black:#1A1410; --brown:#2E1F0F; --cream:#F5F0E8; --paper:#FAF7F2;
-  --amber:#C4922A; --sienna:#8B4513; --taupe:#7B6649;
+  --amber:#C4922A; --sienna:#8B4513; --taupe:#7B6649; --accent:#80601B;
   --ink:#1A1410; --ink-soft:#4A3F35; --rule:rgba(26,20,16,.16);
   --serif:"Playfair Display",serif; --sans:"DM Sans",sans-serif;
   --gutter:clamp(20px,5vw,72px); --max:1120px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 /* taupe on dark grounds: lighter so it clears 4.5:1 (WCAG AA) */
-.dark,.phone,footer,#book{--taupe:#A38B6B}
+.dark,.phone,footer,#book{--taupe:#A38B6B;--accent:var(--amber)}
 html{scroll-behavior:smooth}
 body{background:var(--cream);color:var(--ink);font:400 17px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
 a{color:inherit}
@@ -18,7 +18,7 @@ img{display:block;max-width:100%}
 .skip{position:absolute;left:-999px;top:0;background:var(--amber);color:var(--black);padding:10px 14px;z-index:20}
 .skip:focus{left:8px;top:8px}
 h1,h2,h3{font-family:var(--serif);font-weight:400;letter-spacing:-.015em;line-height:1.06}
-h1 em,h2 em{font-style:italic;color:var(--amber)}
+h1 em,h2 em{font-style:italic;color:var(--accent)}
 .eyebrow{font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--taupe);margin-bottom:16px}
 .lede{font-size:clamp(18px,1.7vw,21px);color:var(--ink-soft);max-width:56ch}
 
@@ -62,7 +62,7 @@ section{padding:clamp(64px,9vw,120px) 0}
 h2.sec{font-size:clamp(32px,4.4vw,56px);max-width:18ch;margin-bottom:44px}
 .three{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,3vw,44px);list-style:none;counter-reset:s}
 .three li{border-top:2px solid var(--ink);padding-top:20px}
-.three .n{font-family:var(--serif);font-style:italic;color:var(--amber);font-size:20px}
+.three .n{font-family:var(--serif);font-style:italic;color:var(--accent);font-size:20px}
 .three h3{font-size:clamp(24px,2.4vw,30px);margin:6px 0 10px}
 .three p{color:var(--ink-soft);font-size:16px}
 .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,88px);align-items:start}
@@ -79,7 +79,7 @@ h2.sec{font-size:clamp(32px,4.4vw,56px);max-width:18ch;margin-bottom:44px}
 .msg{padding:12px 15px;margin:10px 0;font-size:15px;line-height:1.45;max-width:88%}
 .msg.out{background:var(--amber);color:var(--black);margin-left:auto}
 .msg.in{background:#2a2019;color:var(--cream)}
-.msg small{display:block;font-size:11px;opacity:.65;margin-top:4px}
+.msg small{display:block;font-size:12px;margin-top:4px}
 
 /* example before/after (AI proof) */
 .ba{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--rule);background:#fff}
