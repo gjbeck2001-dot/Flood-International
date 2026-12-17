@@ -9,6 +9,7 @@
  */
 
 import nodemailer from 'nodemailer';
+import { waitUntil } from '@vercel/functions';
 import { alertChannels, withTimeout } from './lib/notify.js';
 
 const INTERESTS = ['Follow-up systems', 'AI for your team', 'Not sure yet'];
@@ -37,6 +38,27 @@ function over(key, max, windowMs) {
   return recent.length > max;
 }
 const seen = new Map();   // email -> time of last captured inquiry (per warm instance)
+
+// Resolves with the first channel that reports 'sent', or null once all have settled.
+function firstSent(records) {
+  return new Promise((resolve) => {
+    const entries = Object.entries(records);
+    let left = entries.length;
+    for (const [k, p] of entries) {
+      p.then((v) => {
+        if (v === 'sent') resolve(k);
+        if (--left === 0) resolve(null);
+      });
+    }
+  });
+}
+
+// Next business day in Los Angeles, e.g. "Mon Dec 21" (weekends skipped; holidays not).
+function replyBy(now = new Date()) {
+  const d = new Date(now.toLocaleString('en-US', { timeZone: 'America/Los_Angeles' }));
+  do { d.setDate(d.getDate() + 1); } while (d.getDay() === 0 || d.getDay() === 6);
+  return d.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
+}
 
 export default async function handler(req, res) {
   if (req.method === 'OPTIONS') return res.status(204).end();
@@ -68,6 +90,7 @@ export default async function handler(req, res) {
     const last = seen.get(email);
     if (last && Date.now() - last < 24 * 60 * 60 * 1000) return res.status(200).json({ ok: true, duplicate: true });
 
+    const due = replyBy();
     const lines = [
       `INQUIRY: ${interest}`,
       `Name: ${name}`, `Email: ${email}`, `Phone: ${phone || '—'}`, `Company: ${company}`,
@@ -75,13 +98,13 @@ export default async function handler(req, res) {
       note ? `\nIn their words:\n${note}` : null,
       '\n— Attribution —', ...utm, referrer ? `referrer: ${referrer}` : null,
       `Submitted: ${new Date().toISOString()}`,
-      '\nOwed: a reply within 1 business day. Log it in the company note (FIELD OS → Calls).',
+      `\nReply by ${due} (next business day). Log it in the company note (FIELD OS → Calls).`,
     ].filter((l) => l !== null).join('\n');
 
     const ch = alertChannels({
       title: `📥 New inquiry: ${company} (${interest})`,
       fields: { Interest: interest, Name: name, Email: email, Phone: phone, Company: company, 'Their words': note.slice(0, 220), Page: page },
-      footer: 'Owes: a reply within 1 business day.',
+      footer: `Reply by ${due}. Log it in FIELD OS → Calls.`,
     }, { timeoutMs: 6000 });
 
     const user = process.env.GMAIL_USER;
@@ -95,14 +118,16 @@ export default async function handler(req, res) {
     })(), 25000, 'owner email').then(() => 'sent', (e) => `failed: ${e.message}`);
 
     const results = { telegram: ch.telegram, slack: ch.slack, mail };
-    const settled = await Promise.all(Object.entries(results).map(([k, p]) => p.then((v) => [k, v])));
-    const r = Object.fromEntries(settled);
-    console.log('[inquiry] records', JSON.stringify(r));
-    if (Object.values(r).includes('sent')) {
+    const allRecords = Promise.all(Object.entries(results).map(([k, p]) => p.then((v) => [k, v])))
+      .then((pairs) => { const r = Object.fromEntries(pairs); console.log('[inquiry] records', JSON.stringify(r)); return r; });
+    // Answer as soon as one channel has the lead; the rest finish in the background.
+    if (await firstSent(results)) {
       seen.set(email, Date.now());
       if (seen.size > 5000) seen.clear();
+      waitUntil(allRecords);
       return res.status(200).json({ ok: true });
     }
+    const r = await allRecords;
     const timedOut = Object.values(r).some((v) => /timeout|timed out/i.test(v));
     return timedOut ? res.status(202).json({ ok: false, pending: true, message: UNSURE }) : res.status(500).json({ error: FAILED });
   } catch (err) {
