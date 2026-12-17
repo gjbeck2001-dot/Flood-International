@@ -1,5 +1,5 @@
 /* Lead pages: home, /systems, /ai. One job: get an owner to book 15 minutes.
-   Tokens match base.css (Brand Bible). No JavaScript on these pages. */
+   Tokens match base.css (Brand Bible). Only script: assets/inquiry.js (the inquiry form). */
 :root{
   --black:#1A1410; --brown:#2E1F0F; --cream:#F5F0E8; --paper:#FAF7F2;
   --amber:#C4922A; --sienna:#8B4513; --taupe:#8B7355;
@@ -118,3 +118,17 @@ footer a:hover{color:var(--cream)}
   .sticky .btn{width:100%}
   footer a{margin:0 18px 0 0}
 }
+
+/* inquiry form under the booking block */
+.inquire{max-width:760px;margin:56px auto 0;padding-top:40px;border-top:1px solid rgba(245,240,232,.2);text-align:left}
+.inquire h3{font-size:clamp(26px,3vw,36px);margin-bottom:8px}
+.inquire>p{color:rgba(245,240,232,.78);margin-bottom:22px}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:18px}
+.fgrid label{display:flex;flex-direction:column;gap:6px;font-size:14px;color:rgba(245,240,232,.85)}
+.fgrid .wide{grid-column:1/-1}
+.fgrid input,.fgrid select,.fgrid textarea{font:400 16px/1.3 var(--sans);padding:14px;border:1px solid rgba(245,240,232,.3);background:rgba(245,240,232,.06);color:var(--cream);border-radius:0;width:100%}
+.fgrid select option{color:var(--black)}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.form-msg{margin-top:12px;font-size:15px;color:var(--amber);min-height:1.4em}
+#inquiryDone a{color:var(--amber)}
+@media (max-width:820px){.fgrid{grid-template-columns:1fr}}

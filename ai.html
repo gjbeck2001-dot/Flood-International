@@ -106,7 +106,26 @@
       <div class="embed">
         <iframe src="https://calendly.com/king-floodinternational/15-minute-fit-call?hide_gdpr_banner=1&amp;background_color=faf7f2&amp;text_color=1a1410&amp;primary_color=c4922a&amp;a1=AI%20for%20your%20team" title="Book a 15-minute call with Nick King" loading="lazy"></iframe>
       </div>
-      <p class="alt">Prefer email? <a href="mailto:king@floodinternational.com">king@floodinternational.com</a></p>
+      <p class="alt">Prefer email? <a href="mailto:king@floodinternational.com">king@floodinternational.com</a> · <a href="#inquire">Or leave your details</a></p>
+
+      <div class="inquire" id="inquire">
+        <h3>Not ready to pick a time?</h3>
+        <p>Leave your details. I reply within one business day.</p>
+        <form id="inquiryForm" method="post" action="/api/inquiry" novalidate>
+          <div class="fgrid">
+            <label>Name *<input name="name" autocomplete="name" required maxlength="120"></label>
+            <label>Email *<input name="email" type="email" autocomplete="email" required maxlength="160"></label>
+            <label>Company *<input name="company" autocomplete="organization" required maxlength="160"></label>
+            <label>Phone (optional)<input name="phone" type="tel" autocomplete="tel" maxlength="40"></label>
+            <label class="wide">I'm interested in<select name="interest" required><option>AI for your team</option><option>Follow-up systems</option><option>Not sure yet</option></select></label>
+            <label class="wide">Anything I should know? (optional)<textarea name="note" rows="3" maxlength="600"></textarea></label>
+          </div>
+          <input type="text" name="website_url_confirm" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp">
+          <button class="btn" type="submit" disabled>Send my details</button>
+          <p class="form-msg" role="status" aria-live="polite"></p>
+        </form>
+        <div id="inquiryDone" tabindex="-1" hidden><h3>Got it. Thank you.</h3><p>I'll reply within one business day. To skip the wait, <a href="https://calendly.com/king-floodinternational/15-minute-fit-call" target="_blank" rel="noopener">pick a 15-minute time</a>.</p></div>
+      </div>
     </div>
   </section>
 </main>
@@ -119,5 +138,6 @@
 </footer>
 
 <div class="sticky"><a class="btn" href="https://calendly.com/king-floodinternational/15-minute-fit-call?a1=AI%20for%20your%20team" target="_blank" rel="noopener">Book a 15-minute call</a></div>
+<script src="/assets/inquiry.js" defer></script>
 </body>
 </html>
