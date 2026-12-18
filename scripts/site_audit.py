@@ -280,6 +280,18 @@ def d6_legal():
     row("D6", "legal pages accurate (not attorney review)", "FAIL" if probs else "PASS", "; ".join(probs) or "no stale lines; ownership at handoff; cookies linked")
 
 
+def d6c_mailboxes():
+    # Ruled 2026-12-17: Nick says cancel@ does not exist. Every address a page tells a reader to email
+    # must be one that is read. Known-good: king@floodinternational.com.
+    ok = {"king@floodinternational.com"}
+    probs = []
+    for f in sorted(p.name for p in ROOT.glob("*.html")):
+        for addr in sorted(set(re.findall(r"[\w.+-]+@floodinternational\.com", rd(f), re.I))):
+            if addr.lower() not in ok:
+                probs.append(f"{where(f, re.escape(addr))} {addr}")
+    row("D6c", "every email address on the site is a read inbox", "FAIL" if probs else "PASS", "; ".join(probs) or "only king@")
+
+
 def d9_vercelignore():
     vi = ROOT / ".vercelignore"
     ok = vi.exists() and "scripts" in vi.read_text()
@@ -356,14 +368,14 @@ def live():
     row("B3-live", "/api/inquiry deployed", "PASS" if st == 405 else "FAIL", f"GET -> {st} (405 = deployed, POST only)")
 
 
-NICK = [("D10", "Vercel plan allows commercial use", "Nick: vercel.com -> Settings -> Billing; Hobby is non-commercial, Pro is $20/mo"),
+NICK = [("D10", "Vercel plan allows commercial use", "Ruled 12-17: Nick keeps Hobby (its terms are non-commercial; Pro is $20/mo)"),
         ("D6b", "attorney review of Terms/Privacy", "Nick: G-LEGAL is on HOLD; attorney review before first signature"),
-        ("D7", "LLC in good standing (charter L96)", "Nick: bizfileonline.sos.ca.gov status = Active")]
+        ("D7", "LLC in good standing (charter L96)", "Ruled 12-17: Nick says in good standing (no filing record captured)")]
 
 
 def main():
     for fn in [a2_systems, a3_ai, a5_promises, a6_prices, a7_old_pages, b3_form, b4_buttons, b5_25min, c4_api,
-               d2_tap_css, d3_contrast, d4_csp_hashes, d5_share, d5b_legal_meta, d6_legal, d9_vercelignore, e2_e3]:
+               d2_tap_css, d3_contrast, d4_csp_hashes, d5_share, d5b_legal_meta, d6_legal, d6c_mailboxes, d9_vercelignore, e2_e3]:
         fn()
     if "--live" in sys.argv:
         live()
