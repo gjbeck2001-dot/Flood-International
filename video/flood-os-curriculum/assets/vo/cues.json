@@ -1,0 +1,95 @@
+{
+ "s01_hero": {
+  "len": 10.838,
+  "at": {}
+ },
+ "s02_scattered": {
+  "len": 12.775,
+  "at": {
+   "collect prompts": 2.582,
+   "chase new tools": 3.359,
+   "start every chat from zero": 4.66,
+   "infrastructure": 11.057
+  }
+ },
+ "s03_stack": {
+  "len": 8.392,
+  "at": {}
+ },
+ "s04_file": {
+  "len": 13.164,
+  "at": {
+   "who you are and what you're building": 3.15,
+   "how you communicate": 5.008,
+   "the rules ai must follow": 6.366,
+   "one file": 8.409
+  }
+ },
+ "s05_filter": {
+  "len": 15.092,
+  "at": {
+   "revenue": 7.179,
+   "ownership": 7.875,
+   "visibility": 8.63,
+   "relationships": 9.327,
+   "it gets cut": 10.221
+  }
+ },
+ "s06_workflow": {
+  "len": 17.239,
+  "at": {
+   "orient": 4.067,
+   "plan": 4.694,
+   "build": 5.46,
+   "save": 6.168,
+   "log": 7.004,
+   "a form": 10.22
+  }
+ },
+ "s07_skill": {
+  "len": 15.463,
+  "at": {
+   "capture intent": 6.215,
+   "draft": 7.481,
+   "test cases": 8.572,
+   "run evals": 9.64,
+   "iterate": 10.952,
+   "package": 11.672,
+   "built once": 12.67
+  }
+ },
+ "s08_registry": {
+  "len": 12.235,
+  "at": {
+   "log what worked": 4.056,
+   "update the process": 5.089,
+   "register the asset": 6.308,
+   "the system gets": 7.701
+  }
+ },
+ "s09_steps": {
+  "len": 13.344,
+  "at": {
+   "watch me": 3.022,
+   "build your": 4.718,
+   "test it": 6.146,
+   "log the": 9.745,
+   "one lesson": 11.312
+  }
+ },
+ "s10_outcomes": {
+  "len": 8.718,
+  "at": {
+   "operating file": 1.386,
+   "automated workflow": 2.628,
+   "tested skill": 3.975,
+   "a log": 4.788
+  }
+ },
+ "s11_close": {
+  "len": 3.597,
+  "at": {
+   "run it every day": 2.233
+  }
+ }
+}

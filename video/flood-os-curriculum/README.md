@@ -1,6 +1,6 @@
 # Flood OS — The Curriculum (explainer video)
 
-~2:40, 1920×1080. Explains how the Flood OS playbook becomes a five-module curriculum
+2:33, 1920×1080. Explains how the Flood OS playbook becomes a five-module curriculum
 for people learning to build AI systems, workflows and skills.
 
 | Layer | Tool | Where |
@@ -9,12 +9,17 @@ for people learning to build AI systems, workflows and skills.
 | Label positions | Blender camera projection | `blender/anchors_extra.py` → `assets/renders/anchors_extra.json` |
 | Script + on-screen copy | — | `script.json` (edit words here) |
 | Motion + layout | HyperFrames (HTML + GSAP) | `build.py` + `styles.css` → `index.html` |
-| Voice | ElevenLabs | `voiceover/elevenlabs.py` → `assets/vo/*.mp3` |
+| Voice | ElevenLabs ("Aeon", multilingual v2) | `assets/vo/full-take.mp3` → `voiceover/split_take.py` → `assets/vo/<scene>.mp3` |
 
-`assets/vo/*.scratch.mp3` is a **scratch voice** (local Kokoro TTS) so the cut has timing and audio
-today. ElevenLabs replaces it.
+**License: the current ElevenLabs take was made on the free plan, which does not allow commercial use**
+([ElevenLabs help center](https://elevenlabs.io/docs/help-center/legal/can-i-publish-the-content-i-generate-on-the-platform)).
+Before using the video to sell, upgrade to a paid plan and generate the narration again.
 
-## Put the ElevenLabs voice on it
+The narration is one continuous take, cut at the pauses. `assets/vo/take.json` holds the cut points and
+the moment each on-screen item is spoken; `split_take.py` turns that into clips and `cues.json`.
+`assets/vo/*.scratch.mp3` is the earlier stand-in voice (local Kokoro TTS), used only if a clip is missing.
+
+## Change the voice
 
 ```bash
 cd video/flood-os-curriculum

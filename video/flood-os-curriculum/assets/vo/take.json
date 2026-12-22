@@ -1,0 +1,17 @@
+{
+ "voice": "Aeon | Calm Professional Male Narrator (ElevenLabs, eleven_multilingual_v2)",
+ "note": "Seconds in full-take.mp3. span = first word start, last word end. cues = when each on-screen item is spoken.",
+ "scenes": {
+  "s01_hero": {"span": [0.0, 10.588], "cues": {}},
+  "s02_scattered": {"span": [11.749, 24.207], "cues": {"collect prompts": 14.211, "chase new tools": 14.988, "start every chat from zero": 16.289, "infrastructure": 22.686}},
+  "s03_stack": {"span": [24.602, 32.624], "cues": {}},
+  "s04_file": {"span": [33.472, 46.266], "cues": {"who you are and what you're building": 36.502, "how you communicate": 38.36, "the rules ai must follow": 39.718, "one file": 41.761}},
+  "s05_filter": {"span": [47.114, 61.836], "cues": {"revenue": 54.173, "ownership": 54.869, "visibility": 55.624, "relationships": 56.321, "it gets cut": 57.215}},
+  "s06_workflow": {"span": [62.463, 79.332], "cues": {"orient": 66.41, "plan": 67.037, "build": 67.803, "save": 68.511, "log": 69.347, "a form": 72.563}},
+  "s07_skill": {"span": [80.493, 95.586], "cues": {"capture intent": 86.588, "draft": 87.854, "test cases": 88.945, "run evals": 90.013, "iterate": 91.325, "package": 92.045, "built once": 93.043}},
+  "s08_registry": {"span": [96.434, 108.322], "cues": {"log what worked": 100.37, "update the process": 101.403, "register the asset": 102.622, "the system gets": 104.015}},
+  "s09_steps": {"span": [108.775, 121.801], "cues": {"watch me": 111.677, "build your": 113.373, "test it": 114.801, "log the": 118.4, "one lesson": 119.967}},
+  "s10_outcomes": {"span": [122.196, 130.648], "cues": {"operating file": 123.462, "automated workflow": 124.704, "tested skill": 126.051, "a log": 126.864}},
+  "s11_close": {"span": [130.939, 134.166], "cues": {"run it every day": 133.052}}
+ }
+}

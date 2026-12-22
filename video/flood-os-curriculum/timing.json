@@ -1,83 +1,83 @@
 {
- "total": 161.7,
+ "total": 153.108,
  "lead": 0.6,
  "scenes": [
   {
    "id": "s01_hero",
    "start": 0.0,
-   "dur": 12.648,
-   "vo": "assets/vo/s01_hero.scratch.mp3",
-   "vo_len": 10.848
+   "dur": 12.667,
+   "vo": "assets/vo/s01_hero.mp3",
+   "vo_len": 10.867
   },
   {
    "id": "s02_scattered",
-   "start": 12.648,
-   "dur": 15.312,
-   "vo": "assets/vo/s02_scattered.scratch.mp3",
-   "vo_len": 13.512
+   "start": 12.667,
+   "dur": 14.626,
+   "vo": "assets/vo/s02_scattered.mp3",
+   "vo_len": 12.826
   },
   {
    "id": "s03_stack",
-   "start": 27.96,
-   "dur": 12.528,
-   "vo": "assets/vo/s03_stack.scratch.mp3",
-   "vo_len": 10.728
+   "start": 27.293,
+   "dur": 10.238,
+   "vo": "assets/vo/s03_stack.mp3",
+   "vo_len": 8.438
   },
   {
    "id": "s04_file",
-   "start": 40.488,
-   "dur": 16.104,
-   "vo": "assets/vo/s04_file.scratch.mp3",
-   "vo_len": 14.304
+   "start": 37.531,
+   "dur": 14.992,
+   "vo": "assets/vo/s04_file.mp3",
+   "vo_len": 13.192
   },
   {
    "id": "s05_filter",
-   "start": 56.592,
-   "dur": 19.296,
-   "vo": "assets/vo/s05_filter.scratch.mp3",
-   "vo_len": 17.496
+   "start": 52.522,
+   "dur": 16.925,
+   "vo": "assets/vo/s05_filter.mp3",
+   "vo_len": 15.125
   },
   {
    "id": "s06_workflow",
-   "start": 75.888,
-   "dur": 19.152,
-   "vo": "assets/vo/s06_workflow.scratch.mp3",
-   "vo_len": 17.352
+   "start": 69.447,
+   "dur": 19.067,
+   "vo": "assets/vo/s06_workflow.mp3",
+   "vo_len": 17.267
   },
   {
    "id": "s07_skill",
-   "start": 95.04,
-   "dur": 17.184,
-   "vo": "assets/vo/s07_skill.scratch.mp3",
-   "vo_len": 15.384
+   "start": 88.514,
+   "dur": 17.291,
+   "vo": "assets/vo/s07_skill.mp3",
+   "vo_len": 15.491
   },
   {
    "id": "s08_registry",
-   "start": 112.224,
-   "dur": 15.456,
-   "vo": "assets/vo/s08_registry.scratch.mp3",
-   "vo_len": 13.656
+   "start": 105.805,
+   "dur": 14.078,
+   "vo": "assets/vo/s08_registry.mp3",
+   "vo_len": 12.278
   },
   {
    "id": "s09_steps",
-   "start": 127.68,
-   "dur": 14.136,
-   "vo": "assets/vo/s09_steps.scratch.mp3",
-   "vo_len": 12.336
+   "start": 119.882,
+   "dur": 15.175,
+   "vo": "assets/vo/s09_steps.mp3",
+   "vo_len": 13.375
   },
   {
    "id": "s10_outcomes",
-   "start": 141.816,
-   "dur": 12.384,
-   "vo": "assets/vo/s10_outcomes.scratch.mp3",
-   "vo_len": 10.584
+   "start": 135.057,
+   "dur": 10.551,
+   "vo": "assets/vo/s10_outcomes.mp3",
+   "vo_len": 8.751
   },
   {
    "id": "s11_close",
-   "start": 154.2,
+   "start": 145.608,
    "dur": 7.5,
-   "vo": "assets/vo/s11_close.scratch.mp3",
-   "vo_len": 3.168
+   "vo": "assets/vo/s11_close.mp3",
+   "vo_len": 3.396
   }
  ]
 }
