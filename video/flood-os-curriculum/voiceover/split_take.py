@@ -27,6 +27,9 @@ for i, sid in enumerate(ids):
                     f"atrim={lo:.3f}:{hi:.3f},asetpts=PTS-STARTPTS,volume={gain:.2f}dB,alimiter=limit=0.84:level=false,"
                     f"afade=t=in:d=0.02,afade=t=out:st={d - 0.06:.3f}:d=0.06",
                     "-ar", "44100", "-ac", "1", "-b:a", "192k", os.path.join(VO, f"{sid}.mp3")], check=True)
-    cues[sid] = {"len": round(d, 3), "at": {k: round(t - lo, 3) for k, t in take[sid]["cues"].items()}}
+    # length as build.py will measure it (mp3 padding makes it a little longer than the cut)
+    mp3_len = float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration",
+                                             "-of", "csv=p=0", os.path.join(VO, f"{sid}.mp3")]))
+    cues[sid] = {"len": round(mp3_len, 3), "at": {k: round(t - lo, 3) for k, t in take[sid]["cues"].items()}}
 json.dump(cues, open(os.path.join(VO, "cues.json"), "w"), indent=1)
 print(f"{len(ids)} clips written, source {lufs} LUFS, gain {gain:+.1f} dB")

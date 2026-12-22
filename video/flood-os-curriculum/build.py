@@ -88,7 +88,7 @@ for i, (s, tm) in enumerate(zip(script["scenes"], timing)):
     sid, T, D, vlen, vo = s["id"], tm["start"], tm["dur"], tm["vo_len"], s["vo"]
     # measured word times only fit the exact clip they came from; otherwise fall back to estimates
     c = CUES.get(sid)
-    exact = {k: v / vlen for k, v in c["at"].items()} if c and abs(c["len"] - vlen) < 0.06 else {}
+    exact = {k: v / vlen for k, v in c["at"].items()} if c and abs(c["len"] - vlen) < 0.01 else {}
     img = s.get("image", sid)
     layout = "top" if sid == "s10_outcomes" else "left"
     col_w = {"s10_outcomes": 1300, "s03_stack": 520, "s05_filter": 640, "s07_skill": 640, "s09_steps": 600}.get(sid, 720)

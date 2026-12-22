@@ -1,10 +1,10 @@
 {
  "s01_hero": {
-  "len": 10.838,
+  "len": 10.867,
   "at": {}
  },
  "s02_scattered": {
-  "len": 12.775,
+  "len": 12.826,
   "at": {
    "collect prompts": 2.582,
    "chase new tools": 3.359,
@@ -13,11 +13,11 @@
   }
  },
  "s03_stack": {
-  "len": 8.392,
+  "len": 8.438,
   "at": {}
  },
  "s04_file": {
-  "len": 13.164,
+  "len": 13.192,
   "at": {
    "who you are and what you're building": 3.15,
    "how you communicate": 5.008,
@@ -26,7 +26,7 @@
   }
  },
  "s05_filter": {
-  "len": 15.092,
+  "len": 15.125,
   "at": {
    "revenue": 7.179,
    "ownership": 7.875,
@@ -36,7 +36,7 @@
   }
  },
  "s06_workflow": {
-  "len": 17.239,
+  "len": 17.267,
   "at": {
    "orient": 4.067,
    "plan": 4.694,
@@ -47,7 +47,7 @@
   }
  },
  "s07_skill": {
-  "len": 15.463,
+  "len": 15.491,
   "at": {
    "capture intent": 6.215,
    "draft": 7.481,
@@ -59,7 +59,7 @@
   }
  },
  "s08_registry": {
-  "len": 12.235,
+  "len": 12.278,
   "at": {
    "log what worked": 4.056,
    "update the process": 5.089,
@@ -68,7 +68,7 @@
   }
  },
  "s09_steps": {
-  "len": 13.344,
+  "len": 13.375,
   "at": {
    "watch me": 3.022,
    "build your": 4.718,
@@ -78,7 +78,7 @@
   }
  },
  "s10_outcomes": {
-  "len": 8.718,
+  "len": 8.751,
   "at": {
    "operating file": 1.386,
    "automated workflow": 2.628,
@@ -87,7 +87,7 @@
   }
  },
  "s11_close": {
-  "len": 3.597,
+  "len": 3.396,
   "at": {
    "run it every day": 2.233
   }
