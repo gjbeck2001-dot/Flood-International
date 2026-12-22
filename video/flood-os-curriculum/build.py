@@ -153,6 +153,8 @@ for i, (s, tm) in enumerate(zip(script["scenes"], timing)):
             n = (dx * dx + dy * dy) ** 0.5 or 1
             lx, ly = x + dx / n * 78, y + dy / n * 62
             align = "left" if dx / n > 0.35 else ("right" if dx / n < -0.35 else "center")
+            if name == "Test cases":  # too wide to sit beside its bead without leaving the frame
+                lx, ly, align = x, y + 104, "center"
             f, p = cue(vo, name, p)
             labels.append((pill("lbl", round(lx), round(ly), name, align, f"0{k + 1}"), at(T, f, vlen, T + 2 + k * 0.5)))
     elif sid == "s09_steps":
