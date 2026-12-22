@@ -27,7 +27,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 LIVE = "https://www.floodinternational.com"
-LEAD = ["index.html", "systems.html", "ai.html"]
+LEAD = ["index.html"]   # /systems and /ai parked 2026-12-22 (Nick): both redirect to /
 SERVED = LEAD + ["content.html", "start.html", "404.html", "privacy.html", "terms.html", "cookies.html"]
 OLD_PAGES = ["business", "creative", "apply"]
 OLD_OG_SHA_PREFIX = "47bf9d03"
@@ -55,32 +55,23 @@ def row(rid, name, status, evidence):
 
 
 # ---------- A: offer match ----------
-def a2_systems():
-    t = text(rd("systems.html"))
-    need = {
-        "support after 30 days of fixes": r"starts after the 30 days of fixes",
-        "6 weeks stated as duration": r"build runs about 6 weeks",
-        "SOW exclusion: custom software/data migration": r"custom software",
-        "SOW exclusion: 5th workflow": r"5th workflow",
-        "SOW exclusion: personal or customer data": r"customer data",
-        "SOW exclusion: productivity": r"productivity",
-        "free pilot line (CURRENT PLAN L25)": r"free 3-week pilot",
-    }
-    bad = {"'optional monthly support'": r"optional monthly support", "'About 6 weeks from'": r"About 6 weeks from"}
+def a2_front_desk():
+    t = text(rd("index.html"))
+    need = {"front desk": r"front desk", "handoff to a person": r"hands off to you", "prices come from the owner": r"quotes only what you wrote down",
+            "example labelled": r"made-up shop, not a client", "opt out": r"STOP to opt out", "registration first": r"registered with the phone carriers",
+            "no-guarantee line": r"No promise of bookings", "no software connections": r"connections to your calendar"}
+    bad = {"free pilot": r"free (3-week )?pilot", "free month": r"free (first )?month", "parked offer": r"follow-up systems|AI for your team"}
     miss = [k for k, p in need.items() if not re.search(p, t, re.I)]
     hit = [k for k, p in bad.items() if re.search(p, t, re.I)]
-    row("A2", "/systems matches SOW", "FAIL" if miss or hit else "PASS",
-        ("missing: " + "; ".join(miss) if miss else "") + (" present: " + "; ".join(hit) if hit else "") or "all SOW phrases present")
+    row("A2", "home sells only the front desk, limits stated", "FAIL" if miss or hit else "PASS",
+        "; ".join(["missing: " + k for k in miss] + ["present: " + k for k in hit]) or "all phrases present, no parked offer")
 
 
-def a3_ai():
-    t = text(rd("ai.html"))
-    need = {"5x guarantee": r"5x", "one workflow": r"one workflow in the sprint", "20 hours cap": r"past 20 sprint hours",
-            "integrations": r"new integrations", "custom software": r"custom software",
-            "subscription fees": r"subscription fees", "personal/regulated data": r"regulated"}
-    miss = [k for k, p in need.items() if not re.search(p, t, re.I)]
-    row("A3", "/ai has the 7 one-pager exclusions", "FAIL" if miss else "PASS",
-        "missing: " + "; ".join(miss) if miss else "7/7 present")
+def a3_parked():
+    reds = {r["source"]: r for r in json.loads(rd("vercel.json"))["redirects"]}
+    probs = [f"/{p} not redirected to /" for p in ("systems", "ai") if reds.get("/" + p, {}).get("destination") != "/"]
+    probs += [f"sitemap lists /{p}" for p in ("systems", "ai") if f"floodinternational.com/{p}<" in rd("sitemap.xml")]
+    row("A3", "parked pages redirect home, out of sitemap", "FAIL" if probs else "PASS", "; ".join(probs) or "2 redirects, sitemap clean")
 
 
 PROMISES = [r"within a minute", r"inside a minute", r"more booked jobs", r"one business day", r"within 1 business day",
@@ -100,7 +91,7 @@ def a5_promises():
 
 def a6_prices():
     hits = [f"{f}: {m}" for f in LEAD for m in re.findall(r"\$\s?\d[\d,]*", text(rd(f)) + rd(f))]
-    row("A6", "no prices on /, /systems, /ai (text + JSON-LD)", "FAIL" if hits else "PASS",
+    row("A6", "no prices on / (text + JSON-LD)", "FAIL" if hits else "PASS",
         "; ".join(sorted(set(hits))) if hits else "no $ amounts")
 
 
@@ -133,7 +124,7 @@ def b3_form():
     for f in ["api/inquiry.js", "assets/inquiry.js"]:
         if not (ROOT / f).exists():
             probs.append(f"{f} missing")
-    row("B3", "inquiry form on /, /systems, /ai", "FAIL" if probs else "PASS", "; ".join(probs) or "form, honeypot, script, api present")
+    row("B3", "inquiry form on /", "FAIL" if probs else "PASS", "; ".join(probs) or "form, honeypot, script, api present")
 
 
 def b5_25min():
@@ -374,7 +365,7 @@ NICK = [("D10", "Vercel plan allows commercial use", "Ruled 12-17: Nick keeps Ho
 
 
 def main():
-    for fn in [a2_systems, a3_ai, a5_promises, a6_prices, a7_old_pages, b3_form, b4_buttons, b5_25min, c4_api,
+    for fn in [a2_front_desk, a3_parked, a5_promises, a6_prices, a7_old_pages, b3_form, b4_buttons, b5_25min, c4_api,
                d2_tap_css, d3_contrast, d4_csp_hashes, d5_share, d5b_legal_meta, d6_legal, d6c_mailboxes, d9_vercelignore, e2_e3]:
         fn()
     if "--live" in sys.argv:

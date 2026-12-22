@@ -16,6 +16,16 @@
       "source": "/apply",
       "destination": "/content",
       "permanent": true
+    },
+    {
+      "source": "/systems",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/ai",
+      "destination": "/",
+      "permanent": false
     }
   ],
   "headers": [

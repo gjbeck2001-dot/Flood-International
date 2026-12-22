@@ -6,7 +6,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 CARDS = {
-    "og-home":    ("Los Angeles · Orange County", "Pick the problem you have.", "We fix that one.", "Follow-up systems  ·  AI for your team"),
+    "og-home":    ("AI front desk for service shops", "Missed the call?", "Keep the job.", "A text back that books the job or brings it to you"),
     "og-systems": ("Follow-up systems", "Stop doing the follow\u2011up", "by hand.", "Built inside the platform you already pay for"),
     "og-ai":      ("AI for your team", "Put AI to work on the jobs", "your team repeats.", "A three-week sprint in the tools you already use"),
     "og-content": ("Monthly content", "We film your business.", "Every month.", "Short videos and photos from one shoot a month"),
@@ -22,7 +22,7 @@ body::before{{content:"";position:absolute;inset:0;background:radial-gradient(el
 .mark{{font-family:"Playfair Display",serif;font-size:30px}} .mark i{{color:#C4922A}}
 .eb{{margin-top:56px;font-size:20px;letter-spacing:.18em;text-transform:uppercase;color:#A38B6B}}
 h1{{font-family:"Playfair Display",serif;font-weight:400;font-size:74px;line-height:1.05;letter-spacing:-.015em;margin-top:18px;max-width:17ch}}
-h1 em{{color:#C4922A}}
+h1 em{{color:#C4922A;white-space:nowrap}}
 .sub{{margin-top:auto;display:flex;justify-content:space-between;align-items:center;font-size:24px;color:rgba(245,240,232,.8);border-top:1px solid rgba(245,240,232,.2);padding-top:26px}}
 .cta{{color:#1A1410;background:#C4922A;padding:14px 22px;font-weight:500;font-size:22px}}
 </style></head><body><div class="in">

@@ -1,5 +1,5 @@
 /**
- * Flood International: short inquiry form on /, /systems and /ai.
+ * Flood International: short inquiry form on the home page.
  *
  * 2026-12-17 (Nick): owners who are ready but don't want to pick a time leave
  * their details. Same delivery path as api/apply.js (Telegram/Slack alert +
@@ -12,7 +12,7 @@ import nodemailer from 'nodemailer';
 import { waitUntil } from '@vercel/functions';
 import { alertChannels, withTimeout } from './lib/notify.js';
 
-const INTERESTS = ['Follow-up systems', 'AI for your team', 'Not sure yet'];
+const INTERESTS = ['AI front desk', 'Follow-up systems', 'AI for your team', 'Not sure yet'];
 const MAX = { name: 120, email: 160, company: 160, phone: 40, note: 600, utm: 120, url: 300 };
 const FAILED = 'Something broke on our end. Please email king@floodinternational.com.';
 const UNSURE = "We couldn't confirm this went through. Please don't send it again. Email king@floodinternational.com with your company name.";
